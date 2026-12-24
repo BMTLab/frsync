@@ -1,11 +1,12 @@
-#!/usr/bin/env bash
+#!/bin/sh
+# shellcheck shell=sh
 
 # Stand in for a program, and print each argument on a line of its own.
 #
 # A test puts it in place of rsync and ssh,
 # and reads in the output of frsync what frsync handed on.
 
-set -o errexit -o nounset -o pipefail
+set -o errexit -o nounset
 
 #######################################
 # Print each argument on a line of its own.
@@ -16,7 +17,7 @@ set -o errexit -o nounset -o pipefail
 # Outputs:
 #   The arguments, one per line, on stdout.
 #######################################
-function main() {
+main() {
   printf '%s\n' "$@"
 }
 
