@@ -194,5 +194,3 @@ function fail_with_report() {
 }
 
 # endregion Assertions
-
-### End

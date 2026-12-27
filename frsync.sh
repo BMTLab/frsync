@@ -798,4 +798,3 @@ if [[ $FRSYNC_SCRIPT_SOURCED == false ]]; then
 
   exit "$exit_code"
 fi
-### End

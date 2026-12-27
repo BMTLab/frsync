@@ -151,5 +151,3 @@ bats_test_function --description 'an unknown long option fails with FRSYNC_ERR_I
 }
 
 # endregion The command of rsync
-
-### End
