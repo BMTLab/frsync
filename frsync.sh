@@ -29,7 +29,7 @@
 #     - Optional --dry-run for safe preview of changes.
 #     - Optional "unsafe" SSH options for trusted networks:
 #         * disables strict SSH host key checking;
-#         * adds rsync --trust-sender (trust remote sender’s metadata).
+#         * adds rsync --trust-sender (trust remote sender's metadata).
 #     - Raw passthrough of rsync options via -R (can override base options).
 #     - CLI override -B to ignore FRSYNC_RSYNC_BASE_OPTS for a single run.
 #     - Behavior tunable via FRSYNC_* environment variables.
@@ -139,8 +139,8 @@
 #   FRSYNC_COMPRESSION_CHOICE
 #     Compression choice for rsync when -c is enabled.
 #     Supported values:
-#       "auto" (default) – prefer zstd if supported, else zlib (-z).
-#       "none" or ""     – disable compression even if -c is given.
+#       "auto" (default): prefer zstd if supported, else zlib (-z).
+#       "none" or "": disable compression even if -c is given.
 #       "zstd", "zlib", "lz4", or any algorithm that rsync advertises.
 #     If you specify a custom value and rsync does not support it,
 #     the script falls back to the "auto" behavior.
@@ -255,7 +255,7 @@ Environment:
   for fine-grained control of rsync/SSH defaults.
 
 Disclaimer:
-  This tool is provided “as is”, without warranty of any kind.
+  This tool is provided "as is", without warranty of any kind.
   Always use -n (dry run) first and verify the printed command before
   running frsync on important or irreplaceable data.
 
