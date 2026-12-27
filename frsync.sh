@@ -596,14 +596,7 @@ function __frsync_build_ssh_options() {
 # builds rsync and SSH argument arrays,
 # and then invokes the configured rsync binary.
 #
-# Globals:
-#   FRSYNC_ERR_INVALID_OPTIONS
-#   FRSYNC_ERR_MISSING_RSYNC_BIN
-#   FRSYNC_ERR_MISSING_SSH_BIN
-#   FRSYNC_ERR_PATHS_NOT_SPECIFIED
-#   All FRSYNC_* environment-backed variables.
-#
-# Arguments (CLI):
+# Arguments:
 #   -h, --help: Displays help message and exits.
 #   -c: Enables rsync compression (choice controlled by FRSYNC_COMPRESSION_CHOICE).
 #   -w: Enables --whole-file (disable delta algorithm; better on fast links).
@@ -616,6 +609,18 @@ function __frsync_build_ssh_options() {
 #   -u: Enables unsafe mode (relaxed SSH host key checks + --trust-sender).
 #   <source_paths...> <destination_path>:
 #       Specifies source(s) and destination for rsync.
+#
+# Globals:
+#   FRSYNC_ERR_INVALID_OPTIONS
+#   FRSYNC_ERR_MISSING_RSYNC_BIN
+#   FRSYNC_ERR_MISSING_SSH_BIN
+#   FRSYNC_ERR_PATHS_NOT_SPECIFIED
+#   All FRSYNC_* environment-backed variables.
+#
+# Outputs:
+#   The help and the command of a dry run, to stdout.
+#   An error, to stderr, and the help after it, to stdout.
+#   The output of rsync, to stdout and stderr.
 #
 # Returns:
 #   0: On success (rsync exit code 0).
