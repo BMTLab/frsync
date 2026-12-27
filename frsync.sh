@@ -344,11 +344,11 @@ function __frsync_ensure_binary() {
 #   - Greps `$FRSYNC_RSYNC_BIN --version` output for the requested token
 #     (e.g. "zstd", "lz4").
 #
-# Globals:
-#   FRSYNC_RSYNC_BIN
-#
 # Arguments:
 #   1: Algorithm name (e.g. 'zstd', 'lz4').
+#
+# Globals:
+#   FRSYNC_RSYNC_BIN
 #
 # Returns:
 #   0: Algorithm appears to be supported.
@@ -387,12 +387,6 @@ function __frsync_rsync_supports_compression_algo() {
 #   - --dry-run when enabled.
 #   - --trust-sender when unsafe options are enabled (-u).
 #
-# Globals:
-#   FRSYNC_RSYNC_BASE_OPTS
-#   FRSYNC_COMPRESSION_CHOICE
-#   FRSYNC_COMPRESSION_LEVEL
-#   FRSYNC_RSYNC_BIN
-#
 # Arguments:
 #   1: Name of output array variable (nameref).
 #   2: Name of array with raw rsync options (-R) (nameref).
@@ -402,6 +396,12 @@ function __frsync_rsync_supports_compression_algo() {
 #   6: should_enable_delete (true|false).
 #   7: should_enable_dry_run (true|false).
 #   8: should_enable_trust_sender (true|false).
+#
+# Globals:
+#   FRSYNC_RSYNC_BASE_OPTS
+#   FRSYNC_COMPRESSION_CHOICE
+#   FRSYNC_COMPRESSION_LEVEL
+#   FRSYNC_RSYNC_BIN
 #######################################
 function __frsync_build_rsync_options() {
   local -n _final_rsync_options="$1"
@@ -521,14 +521,6 @@ function __frsync_build_rsync_options() {
 #   - ForwardX11 from FRSYNC_SSH_FORWARD_X11;
 #   - optional '-v' for ssh when dry-run is enabled (for diagnostics).
 #
-# Globals:
-#   FRSYNC_SSH_CIPHER
-#   FRSYNC_SSH_CONTROL_MASTER
-#   FRSYNC_SSH_CONTROL_PATH
-#   FRSYNC_SSH_STRICT_HOST_KEY_CHECKING
-#   FRSYNC_SSH_KNOWN_HOSTS_FILE
-#   FRSYNC_SSH_FORWARD_X11
-#
 # Arguments:
 #   1: Name of output array variable (nameref).
 #   2: should_disable_multiplexing (true|false).
@@ -536,6 +528,14 @@ function __frsync_build_rsync_options() {
 #   4: is_ssh_key_provided (true|false).
 #   5: ssh_key_path (string; path to key).
 #   6: should_enable_dry_run (true|false).
+#
+# Globals:
+#   FRSYNC_SSH_CIPHER
+#   FRSYNC_SSH_CONTROL_MASTER
+#   FRSYNC_SSH_CONTROL_PATH
+#   FRSYNC_SSH_STRICT_HOST_KEY_CHECKING
+#   FRSYNC_SSH_KNOWN_HOSTS_FILE
+#   FRSYNC_SSH_FORWARD_X11
 #
 # Outputs:
 #   Populates the referenced array with SSH options.
