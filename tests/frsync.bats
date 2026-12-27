@@ -26,6 +26,31 @@ function setup() {
 
 # endregion Setup
 
+# region Sandbox
+
+# Regression: under git rebase --exec, the tests of a project wrote into its own repository.
+@test "git in a test stays in its own folder, whatever repository the caller names" {
+  # Arrange: a repository of the caller, and a folder for another sandbox.
+  local -r caller="${BATS_TEST_TMPDIR}/caller"
+  local -r inner="${BATS_TEST_TMPDIR}/inner"
+
+  git init --quiet -- "${caller}"
+  mkdir -- "${inner}"
+
+  # Act: a test makes its sandbox and a repository while GIT_DIR names that of the caller.
+  (
+    export GIT_DIR="${caller}/.git"
+    BATS_TEST_TMPDIR="${inner}"
+    sandbox_setup
+    git init --quiet -- "${inner}/nested"
+  )
+
+  # Assert
+  [[ -d "${inner}/nested/.git" ]]
+}
+
+# endregion Sandbox
+
 # region Usage and failures
 
 #######################################
